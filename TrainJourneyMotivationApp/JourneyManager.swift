@@ -87,6 +87,8 @@ final class JourneyManager: ObservableObject {
             return
         }
 
+        let previousSecondsRemaining = secondsRemainingInCurrentLeg
+
         let segment = min(stops.count - 1, elapsed / segmentDuration)
         currentStopIndex = segment
         let elapsedInSegment = elapsed % segmentDuration
@@ -96,7 +98,8 @@ final class JourneyManager: ObservableObject {
 
         let nextStopIndex = segment + 1
         if nextStopIndex < stops.count,
-           secondsRemainingInCurrentLeg == 30,
+           previousSecondsRemaining > 30,
+           secondsRemainingInCurrentLeg <= 30,
            !preAlertedStopIDs.contains(stops[nextStopIndex].id) {
             let announcement = "Next station in 30 seconds: \(stops[nextStopIndex].name). Please prepare to start this task."
             bannerMessage = announcement
